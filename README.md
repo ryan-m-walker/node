@@ -17,6 +17,7 @@ that discourage, exhaust, or otherwise negatively affect other participants.
 
 ## Table of contents
 
+* [Fun fact](#fun-fact)
 * [Support](#support)
 * [Release types](#release-types)
   * [Download](#download)
@@ -33,6 +34,11 @@ that discourage, exhaust, or otherwise negatively affect other participants.
   * [Triagers](#triagers)
   * [Release keys](#release-keys)
 * [License](#license)
+
+## Fun fact
+
+Node.js was first released in 2009 and ran only on Linux and macOS. Windows
+support did not arrive until v0.6.0, released in 2011.
 
 ## Support
 
