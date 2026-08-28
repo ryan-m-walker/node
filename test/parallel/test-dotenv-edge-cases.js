@@ -8,6 +8,7 @@ const { parseEnv } = require('node:util');
 const fixtures = require('../common/fixtures');
 
 const validEnvFilePath = '../fixtures/dotenv/valid.env';
+const overrideEnvFilePath = '../fixtures/dotenv/override.env';
 const nodeOptionsEnvFilePath = '../fixtures/dotenv/node-options.env';
 const noFinalNewlineEnvFilePath = '../fixtures/dotenv/no-final-newline.env';
 const noFinalNewlineSingleQuotesEnvFilePath = '../fixtures/dotenv/no-final-newline-single-quotes.env';
@@ -101,14 +102,19 @@ describe('.env supports edge cases', () => {
     assert.strictEqual(child.code, 0);
   });
 
-  it('should not override existing environment variables but introduce new vars', async () => {
+  it('should not override existing environment variables from multiple env files', async () => {
     const code = `
       assert.strictEqual(process.env.BASIC, 'existing');
-      assert.strictEqual(process.env.AFTER_LINE, 'after_line');
+      assert.strictEqual(process.env.AFTER_LINE, 'overridden');
     `.trim();
     const child = await common.spawnPromisified(
       process.execPath,
-      [ `--env-file=${validEnvFilePath}`, '--eval', code ],
+      [
+        `--env-file=${validEnvFilePath}`,
+        `--env-file=${overrideEnvFilePath}`,
+        '--eval',
+        code,
+      ],
       { cwd: __dirname, env: { ...process.env, BASIC: 'existing' } },
     );
     assert.strictEqual(child.stderr, '');
