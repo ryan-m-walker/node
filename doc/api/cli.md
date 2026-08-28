@@ -987,13 +987,25 @@ variables which configure Node.js][environment_variables], such as `NODE_OPTIONS
 are parsed and applied. If the same variable is defined in the environment and
 in the file, the value from the environment takes precedence.
 
-You can pass multiple `--env-file` arguments. Subsequent files override
-pre-existing variables defined in previous files.
+You can pass multiple `--env-file` arguments. The files are processed in the
+order they are specified, with later files overriding variables defined in
+earlier files. Variables defined in the environment before Node.js starts still
+take precedence over values from any of the files.
 
 An error is thrown if the file does not exist.
 
+For example, if `.env` contains `PORT=3000` and `.development.env` contains
+`PORT=8000`, the following command sets `process.env.PORT` to `8000`:
+
 ```bash
 node --env-file=.env --env-file=.development.env index.js
+```
+
+If `PORT=9000` is already set in the environment, the value of
+`process.env.PORT` is `9000` instead:
+
+```bash
+PORT=9000 node --env-file=.env --env-file=.development.env index.js
 ```
 
 The format of the file should be one line per key-value pair of environment
