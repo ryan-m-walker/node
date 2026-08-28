@@ -984,16 +984,23 @@ changes:
 Loads environment variables from a file relative to the current directory,
 making them available to applications on `process.env`. The [environment
 variables which configure Node.js][environment_variables], such as `NODE_OPTIONS`,
-are parsed and applied. If the same variable is defined in the environment and
-in the file, the value from the environment takes precedence.
+are parsed and applied.
 
-You can pass multiple `--env-file` arguments. Subsequent files override
-pre-existing variables defined in previous files.
+You can pass multiple `--env-file` arguments. Variables in the environment take
+precedence over variables in the files. Within the files, each subsequent file
+overrides variables defined in previous files.
 
 An error is thrown if the file does not exist.
 
 ```bash
-node --env-file=.env --env-file=.development.env index.js
+# .env contains PORT=3000
+# .development.env contains PORT=3001
+node --env-file=.env --env-file=.development.env -p "process.env.PORT"
+# Prints 3001
+
+PORT=3002 node --env-file=.env --env-file=.development.env \
+  -p "process.env.PORT"
+# Prints 3002
 ```
 
 The format of the file should be one line per key-value pair of environment
